@@ -1,0 +1,29 @@
+[
+  {
+    "badge": "Best Overall • #1 Bestseller",
+    "image": "./images/brush.avif",
+    "title": "1-Click Self-Cleaning Slicker Grooming Brush",
+    "rating": "★★★★★ 4.9 (8,420 US Reviews)",
+    "description": "Gently removes loose undercoat fur without scratching sensitive skin. Press one button to eject hair instantly.",
+    "price": "$18.99",
+    "affiliateUrl": "https://amazon.com"
+  },
+  {
+    "badge": "Best for Furniture & Car",
+    "image": "./images/roller.avif",
+    "title": "Reusable Electrostatic Sofa & Bed Fur Roller",
+    "rating": "★★★★★ 4.8 (6,150 US Reviews)",
+    "description": "100% reusable pet hair remover for couches, carpets, and car seats—zero sticky tape refills required.",
+    "price": "$22.50",
+    "affiliateUrl": "https://amazon.com"
+  },
+  {
+    "badge": "Heavy Shedders Pick",
+    "image": "./images/comb.avif",
+    "title": "Dual-Sided Deshedding Undercoat Rake Comb",
+    "rating": "★★★★☆ 4.7 (4,890 US Reviews)",
+    "description": "Safely demats stubborn tangles and reduces shedding up to 95% for long-haired dogs and cats.",
+    "price": "$16.95",
+    "affiliateUrl": "https://amazon.com"
+  }
+]
