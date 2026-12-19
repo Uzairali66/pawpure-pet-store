@@ -1,11 +1,13 @@
 
+let allProducts = []
 let productGrid = document.getElementById("productGrid")
 
 
 async function loadPetProducts(){
   let response = await fetch("./products.json")
   let products = await response.json()
-  renderCards(products)
+  allProducts = products
+  renderCards(allProducts)
 }
 
 function renderCards(products){
@@ -22,7 +24,26 @@ function renderCards(products){
       </div>
     `
     
-  }).join()
+  }).join("")
 }
+
+let filterButtons = document.querySelectorAll(".filter-btn")
+
+filterButtons.forEach((btn) => {
+  btn.addEventListener("click", () => {
+    filterButtons.forEach((b) => b.classList.remove("active"))
+    btn.classList.add("active")
+
+    let selectedCategory = btn.dataset.category
+
+    if (selectedCategory === "all") {
+      renderCards(allProducts)
+    }else {
+      let filteredProducts = allProducts.filter((item) => item.category === selectedCategory
+    )
+    renderCards(filteredProducts)
+    }
+  })
+})
 
  loadPetProducts()
