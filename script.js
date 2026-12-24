@@ -60,3 +60,65 @@ filterButtons.forEach((btn) => {
 })
 
  loadPetProducts()
+
+
+ const WORKER_URL =
+  "https://" + "pawpure-ai-proxy" + ".uzairkhan661999" + ".workers" + ".dev";
+
+const aiForm = document.getElementById("aiForm");
+const aiInput = document.getElementById("aiInput");
+const aiSubmitBtn = document.getElementById("aiSubmitBtn");
+const aiResult = document.getElementById("aiResult");
+
+aiForm.addEventListener("submit", async (event) => {
+  event.preventDefault();
+  const question = aiInput.value.trim();
+  if (!question) return;
+
+  aiSubmitBtn.disabled = true;
+  aiSubmitBtn.textContent = "Thinking...";
+  aiResult.textContent = "";
+
+  try {
+    const res = await fetch(WORKER_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ question }),
+    });
+    const data = await res.json();
+    if (!res.ok) {
+      throw new Error(data.error || "Request failed");
+    }
+
+    const box = document.createElement("div");
+    box.className = "ai-reply-box";
+
+    const replyText = document.createElement("p");
+    replyText.textContent = data.reply;
+    box.appendChild(replyText);
+
+    if (Array.isArray(data.products) && data.products.length > 0) {
+      const picks = document.createElement("div");
+      picks.className = "ai-picks";
+
+      data.products.forEach((item) => {
+        const link = document.createElement("a");
+        link.href = item.affiliateUrl;
+        link.target = "_blank";
+        link.rel = "nofollow sponsored noopener noreferrer";
+        link.className = "buy-btn";
+        link.textContent = `${item.title} →`;
+        picks.appendChild(link);
+      });
+
+      box.appendChild(picks);
+    }
+
+    aiResult.appendChild(box);
+  } catch {
+    aiResult.textContent = "Sorry, the AI helper could not respond right now.";
+  } finally {
+    aiSubmitBtn.disabled = false;
+    aiSubmitBtn.textContent = "Ask AI";
+  }
+});
