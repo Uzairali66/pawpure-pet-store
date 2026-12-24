@@ -24,7 +24,7 @@ function renderCards(products) {
 let filterButtons = document.querySelectorAll(".filter-btn");
 const validCategories = ["all", "grooming", "food", "smart", "beds"];
 
-function applyCategoryFilter(category) {
+function applyCategoryFilter(category, shouldScroll = false) {
   const safeCategory = validCategories.includes(category) ? category : "all";
 
   filterButtons.forEach((btn) => {
@@ -38,6 +38,13 @@ function applyCategoryFilter(category) {
       (item) => item.category === safeCategory,
     );
     renderCards(filteredProducts);
+  }
+
+  if (shouldScroll && safeCategory !== "all") {
+    const topPicks = document.getElementById("top-picks");
+    if (topPicks) {
+      topPicks.scrollIntoView({ behavior: "smooth" });
+    }
   }
 }
 
@@ -53,7 +60,7 @@ filterButtons.forEach((btn) => {
 
 window.addEventListener("hashchange", () => {
   const hashCategory = window.location.hash.replace("#", "").toLowerCase();
-  applyCategoryFilter(hashCategory);
+  applyCategoryFilter(hashCategory, true);
 });
 
 async function loadPetProducts() {
@@ -65,13 +72,14 @@ async function loadPetProducts() {
     let products = await response.json();
     allProducts = products;
     const hashCategory = window.location.hash.replace("#", "").toLowerCase();
-    applyCategoryFilter(hashCategory);
+    applyCategoryFilter(hashCategory, true);
   } catch (error) {
     productGrid.innerHTML = "<p>Unable to load products right now.</p>";
   }
 }
 
 loadPetProducts();
+
 
 
 
