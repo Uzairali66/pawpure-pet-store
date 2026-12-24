@@ -1,65 +1,78 @@
+let allProducts = [];
+let productGrid = document.getElementById("productGrid");
 
-let allProducts = []
-let productGrid = document.getElementById("productGrid")
+function renderCards(products) {
+  productGrid.innerHTML = products
+    .map((item) => {
+      return `
+        <div class="card">
+          <span class="badge">${item.badge}</span>
+          <a href="${item.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener noreferrer">
+            <img src="${item.image}" alt="${item.title}">
+            <h3>${item.title}</h3>
+          </a>
+          <p class="rating">${item.rating}</p>
+          <p>${item.description}</p>
+          <p class="price">${item.price}</p>
+          <a href="${item.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener noreferrer" class="buy-btn">Check Price on Amazon →</a>
+        </div>
+      `;
+    })
+    .join("");
+}
 
+let filterButtons = document.querySelectorAll(".filter-btn");
+const validCategories = ["all", "grooming", "food", "smart", "beds"];
 
-async function loadPetProducts(){
-  try {
-  let response = await fetch("./products.json")
-  if(!response.ok){
-    throw new Error("Failed to load")
+function applyCategoryFilter(category) {
+  const safeCategory = validCategories.includes(category) ? category : "all";
+
+  filterButtons.forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.category === safeCategory);
+  });
+
+  if (safeCategory === "all") {
+    renderCards(allProducts);
+  } else {
+    const filteredProducts = allProducts.filter(
+      (item) => item.category === safeCategory,
+    );
+    renderCards(filteredProducts);
   }
-  let products = await response.json()
-  allProducts = products
-  renderCards(allProducts)
-} catch(error){
-  productGrid.innerHTML = "<p>Unable to load products right now.</p>"
 }
-
-}
-
-function renderCards(products){
-  productGrid.innerHTML = products.map((item) => {
-    return `
-         <div class="card">
-        <span class="badge">${item.badge}</span>
-        <a href="${item.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener noreferrer">
-        
-        <img src="${item.image}" alt="${item.title}">
-        <h3>${item.title}</h3>
-
-        </a>
-        <p class="rating">${item.rating}</p>
-        <p>${item.description}</p>
-        <p class="price">${item.price}</p>
-       <a href="${item.affiliateUrl}" target="_blank" rel="nofollow sponsored noopener noreferrer" class="buy-btn">Check Price on Amazon →</a>
-
-      </div>
-    `
-    
-  }).join("")
-}
-
-let filterButtons = document.querySelectorAll(".filter-btn")
 
 filterButtons.forEach((btn) => {
   btn.addEventListener("click", () => {
-    filterButtons.forEach((b) => b.classList.remove("active"))
-    btn.classList.add("active")
+    const selectedCategory = btn.dataset.category;
+    applyCategoryFilter(selectedCategory);
+    const nextHash =
+      selectedCategory === "all" ? "#top-picks" : `#${selectedCategory}`;
+    history.replaceState(null, "", nextHash);
+  });
+});
 
-    let selectedCategory = btn.dataset.category
+window.addEventListener("hashchange", () => {
+  const hashCategory = window.location.hash.replace("#", "").toLowerCase();
+  applyCategoryFilter(hashCategory);
+});
 
-    if (selectedCategory === "all") {
-      renderCards(allProducts)
-    }else {
-      let filteredProducts = allProducts.filter((item) => item.category === selectedCategory
-    )
-    renderCards(filteredProducts)
+async function loadPetProducts() {
+  try {
+    let response = await fetch("./products.json");
+    if (!response.ok) {
+      throw new Error("Failed to load");
     }
-  })
-})
+    let products = await response.json();
+    allProducts = products;
+    const hashCategory = window.location.hash.replace("#", "").toLowerCase();
+    applyCategoryFilter(hashCategory);
+  } catch (error) {
+    productGrid.innerHTML = "<p>Unable to load products right now.</p>";
+  }
+}
 
- loadPetProducts()
+loadPetProducts();
+
 
 
  const WORKER_URL =
@@ -115,6 +128,7 @@ aiForm.addEventListener("submit", async (event) => {
     }
 
     aiResult.appendChild(box);
+    aiInput.value = "";
   } catch {
     aiResult.textContent = "Sorry, the AI helper could not respond right now.";
   } finally {
