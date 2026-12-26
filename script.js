@@ -106,7 +106,16 @@ function buildAiAffiliateUrl(item) {
   if (!asin) {
     return item.affiliateUrl;
   }
-  return `https://amazon.com{asin}?tag=${encodeURIComponent(AI_TRACKING_ID)}`;
+     return (
+    "https://" +
+    "www.amazon.com" +
+    "/dp/" +
+    asin +
+    "?tag=" +
+    encodeURIComponent(AI_TRACKING_ID)
+  );
+
+
 }
 
 const aiForm = document.getElementById("aiForm");
