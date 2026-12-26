@@ -86,6 +86,29 @@ loadPetProducts();
  const WORKER_URL =
   "https://" + "pawpure-ai-proxy" + ".uzairkhan661999" + ".workers" + ".dev";
 
+const AI_TRACKING_ID = "pawpureai-20";
+
+const ASIN_BY_TITLE = {
+  "Swihauk Self Cleaning Slicker Brush (Blue)": "B0CLLPVZRV",
+  "ChomChom Roller Pet Hair Remover (White)": "B00BAGTNAQ",
+  "Maxpower Planet Dual-Sided Dog Grooming Rake (Blue)": "B07P2N8HQH",
+  "Blue Buffalo Life Protection Formula Chicken Adult Dry Dog Food, 30 lb":
+    "B0009YWKUA",
+  "Temptations Classic Crunchy and Soft Cat Treats, Seafood Medley, 30 oz":
+    "B01LNB6SKU",
+  "PETKIT Upgraded Multi-Cat Recognition Automatic Cat Feeder with Camera (3L)":
+    "B0CFFKWYH6",
+  'LE SURE RealOrtho XL 3-Layer Orthopedic Dog Bed, 42" Grey': "B0HK88T1JN",
+};
+
+function buildAiAffiliateUrl(item) {
+  const asin = ASIN_BY_TITLE[item.title];
+  if (!asin) {
+    return item.affiliateUrl;
+  }
+  return `https://amazon.com{asin}?tag=${encodeURIComponent(AI_TRACKING_ID)}`;
+}
+
 const aiForm = document.getElementById("aiForm");
 const aiInput = document.getElementById("aiInput");
 const aiSubmitBtn = document.getElementById("aiSubmitBtn");
@@ -124,7 +147,7 @@ aiForm.addEventListener("submit", async (event) => {
 
       data.products.forEach((item) => {
         const link = document.createElement("a");
-        link.href = item.affiliateUrl;
+        link.href = buildAiAffiliateUrl(item);
         link.target = "_blank";
         link.rel = "nofollow sponsored noopener noreferrer";
         link.className = "buy-btn";
